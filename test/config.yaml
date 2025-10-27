@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-conf-cm
-  namespace: mhmtest_argo
+  namespace: mhmtest-argo
 data:
   nginx.conf: |
     worker_processes  1;
