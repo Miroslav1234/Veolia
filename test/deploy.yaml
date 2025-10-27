@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-demo
+  namespace: mhmtest_argo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-demo
+  template:
+    metadata:
+      labels:
+        app: nginx-demo
+    spec:
+      containers:
+      - name: nginx
+        image: provocp01.veolia.cz/library/nginx:latest
+        command: ["nginx", "-g", "daemon off;"]
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: nginx-conf-cm
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-demo
+  namespace: mhmtest_argo
+spec:
+  selector:
+    app: nginx-demo
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+
